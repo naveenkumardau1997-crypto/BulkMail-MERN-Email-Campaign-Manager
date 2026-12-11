@@ -1,7 +1,6 @@
-require("dotenv").config();
-
 const express = require("express");
 const cors = require("cors");
+const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
 
@@ -9,49 +8,55 @@ const emailRoutes = require("./routes/emailRoutes");
 const recipientRoutes = require("./routes/recipientRoutes");
 const templateRoutes = require("./routes/templateRoutes");
 
+// Load environment variables
+dotenv.config();
+
 const app = express();
 
-// CORS CONFIGURATION
+// Allowed frontend URLs
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CORS_ORIGIN,
+].filter(Boolean);
+
+// CORS configuration
 app.use(
   cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
+    origin: function (origin, callback) {
+      // Allow requests without an origin (Postman, server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
   })
 );
 
-// MIDDLEWARE
+// Middleware
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// TEST API
+// Health check
 app.get("/", (req, res) => {
-  res.status(200).send("BulkMail API is running successfully!");
+  res.send("BulkMail API is running successfully!");
 });
 
-// EMAIL ROUTES
+// API routes
 app.use("/api/emails", emailRoutes);
-
-// RECIPIENT ROUTES
 app.use("/api/recipients", recipientRoutes);
-
-// TEMPLATE ROUTES
 app.use("/api/templates", templateRoutes);
 
-
-// PORT CONFIGURATION
+// Start server after connecting to MongoDB
 const PORT = process.env.PORT || 5000;
 
-// START SERVER
 const startServer = async () => {
   try {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log("--------------------------------");
-      console.log("BulkMail Backend Started!");
-      console.log(`Server running: http://localhost:${PORT}`);
-      console.log("MongoDB Connected Successfully!");
-      console.log("--------------------------------");
+      console.log(`BulkMail server running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Server startup failed:", error.message);
