@@ -13,7 +13,7 @@ function EmailHistory() {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:5000/api/emails/history"
+        "https://bulkmail-mern-email-campaign-manager.onrender.com/api/emails/history"
       );
 
       setEmails(response.data.emails || []);

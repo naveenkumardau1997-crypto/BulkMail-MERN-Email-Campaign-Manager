@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-const RECIPIENT_API = "http://localhost:5000/api/recipients";
-const TEMPLATE_API = "http://localhost:5000/api/templates";
-const EMAIL_API = "http://localhost:5000/api/emails/send";
+const RECIPIENT_API = "https://bulkmail-mern-email-campaign-manager.onrender.com/api/recipients";
+const TEMPLATE_API = "https://bulkmail-mern-email-campaign-manager.onrender.com/api/templates";
+const EMAIL_API = "https://bulkmail-mern-email-campaign-manager.onrender.com/api/emails/send";
 
 function SendMail() {
   // Recipients

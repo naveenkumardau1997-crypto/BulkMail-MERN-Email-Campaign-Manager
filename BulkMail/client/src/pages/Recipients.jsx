@@ -10,7 +10,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/recipients";
+const API_URL = "https://bulkmail-mern-email-campaign-manager.onrender.com/api/recipients";
 
 function Recipients() {
   const [recipients, setRecipients] = useState([]);

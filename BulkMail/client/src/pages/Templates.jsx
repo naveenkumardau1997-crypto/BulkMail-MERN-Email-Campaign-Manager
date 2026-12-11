@@ -9,7 +9,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/templates";
+const API_URL = "https://bulkmail-mern-email-campaign-manager.onrender.com/api/templates";
 
 function Templates() {
   const [templates, setTemplates] = useState([]);

@@ -30,7 +30,7 @@ function Dashboard() {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:5000/api/emails/dashboard"
+        "https://bulkmail-mern-email-campaign-manager.onrender.com/api/emails/dashboard"
       );
 
       setStats(response.data.stats);
